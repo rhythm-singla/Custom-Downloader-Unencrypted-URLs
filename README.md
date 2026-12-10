@@ -37,3 +37,44 @@ Custom-Downloader-Unencrypted-URLs/
 └── try to downloadUITests/
     ├── try_to_downloadUITests.swift     # UI interaction tests
     └── try_to_downloadUITestsLaunchTests.swift
+```
+
+## Tech Stack
+
+- **Language:** Swift
+- **UI & App Framework:** UIKit, Storyboards, `SceneDelegate` / `AppDelegate`
+- **Tooling & Testing:** Xcode, XCTest (`try_to_downloadTests`, `try_to_downloadUITests`)
+
+## Getting Started
+
+### Prerequisites
+
+- macOS with **Xcode** installed
+- An iOS Simulator runtime or physical iOS test device
+
+### Build & Run
+
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/rhythm-singla/Custom-Downloader-Unencrypted-URLs.git
+   cd Custom-Downloader-Unencrypted-URLs
+   ```
+2. Open `custom downloader.xcodeproj` in **Xcode**.
+3. Confirm transport/ATS settings in `try to download/Info.plist` for any target test URLs.
+4. Select a simulator or connected device and press **Cmd + R** to build and run.
+
+### Running Tests
+
+- Run unit and UI tests in Xcode with **Cmd + U**, or inspect results in the **Test Navigator**.
+
+## Future Roadmap & Improvements
+
+- Add download progress reporting, cancellation/retry handling, and file-save/storage feedback in `DownloadManager.swift` and `ViewController.swift`
+- Expand `try_to_downloadTests` with mock network responses and error-path assertions
+- Add a standard `.gitignore` to keep local Xcode user state (`xcuserdata/`) out of version control
+
+## Author
+
+**Rhythm Singla** — Software Development Engineer  
+- GitHub: [github.com/RhythmSingla](https://github.com/RhythmSingla)
+- LinkedIn: [linkedin.com/in/rhythmsingla](https://www.linkedin.com/in/rhythmsingla)
