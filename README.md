@@ -1,18 +1,26 @@
 # Custom Downloader for Unencrypted URLs (iOS / Swift)
 
-An iOS client built with **Swift**, **UIKit**, and **Xcode** (`custom downloader.xcodeproj`) that handles file downloads from unencrypted (`http://`) endpoints alongside dedicated unit and UI test suites.
+[![Swift](https://img.shields.io/badge/Swift-5-orange.svg?logo=swift&logoColor=white)](https://swift.org)
+[![Platform](https://img.shields.io/badge/Platform-iOS-lightgrey.svg?logo=apple&logoColor=white)](https://developer.apple.com/ios/)
+[![UIKit](https://img.shields.io/badge/Framework-UIKit-blue.svg)](https://developer.apple.com/documentation/uikit)
+[![XCTest](https://img.shields.io/badge/Testing-XCTest-green.svg)](https://developer.apple.com/documentation/xctest)
 
-> **Security & Transport Note:** Unencrypted HTTP connections (`http://`) do not protect data in transit against interception or tampering on untrusted networks. In production iOS apps, prefer HTTPS (`https://`) and scoped App Transport Security (ATS) exception domains over broad `NSAllowsArbitraryLoads` rules.
+A lightweight native iOS utility built with **Swift** and **UIKit** (`custom downloader.xcodeproj`) designed to download files from unencrypted (`http://`) endpoints—such as local development servers, LAN appliances, and legacy internal endpoints—complete with decoupled MVC architecture and automated unit and UI test suites.
 
-## Overview & Engineering Highlights
+> **Security & App Transport Security (ATS) Note:** Unencrypted `http://` traffic does not protect data in transit against interception or tampering on untrusted networks. This project configures `Info.plist` explicitly for local/testing HTTP endpoints. For production apps, enforce `https://` and scope ATS exceptions strictly via `NSExceptionDomains` rather than broad `NSAllowsArbitraryLoads` flags.
 
-This repository showcases practical iOS engineering fundamentals across networking, UI coordination, and automated testing:
+---
 
-- **Decoupled MVC Architecture:** Separates download logic (`DownloadManager.swift`) from UI state and user interaction (`ViewController.swift`) and application/scene lifecycle management (`AppDelegate.swift`, `SceneDelegate.swift`).
-- **Transport Security Configuration:** Configures `Info.plist` for custom HTTP endpoint testing while keeping security trade-offs explicit.
-- **Automated Verification:** Includes both unit test (`try_to_downloadTests`) and UI/launch test (`try_to_downloadUITests`) targets so behavior can be verified directly in Xcode.
+## Key Features & Engineering Highlights
 
-## Architecture & Project Structure
+- **Decoupled MVC Architecture:** Isolates networking and file-transfer logic (`DownloadManager.swift`) from UI state and user actions (`ViewController.swift`) and lifecycle hooks (`AppDelegate.swift`, `SceneDelegate.swift`).
+- **Explicit ATS Handling:** Demonstrates controlled `Info.plist` configuration to permit HTTP transfers for internal or staging URLs without obscuring security trade-offs.
+- **Built-In Automated Test Targets:** Ships with dedicated XCTest targets for both unit verification (`try_to_downloadTests`) and UI/launch validation (`try_to_downloadUITests`).
+- **Zero Third-Party Dependencies:** Built purely on native Apple frameworks (`Foundation`, `UIKit`, `XCTest`) for fast build times and zero external package overhead.
+
+---
+
+## Project Structure
 
 ```text
 Custom-Downloader-Unencrypted-URLs/
@@ -20,61 +28,83 @@ Custom-Downloader-Unencrypted-URLs/
 │   ├── project.pbxproj
 │   └── project.xcworkspace/
 ├── try to download/
-│   ├── AppDelegate.swift                # Application lifecycle hooks
-│   ├── SceneDelegate.swift              # Scene & window initialization
+│   ├── AppDelegate.swift                # Application lifecycle management
+│   ├── SceneDelegate.swift              # Scene & UIWindow configuration
 │   ├── Controller/
-│   │   └── ViewController.swift         # View controller & user actions
+│   │   └── ViewController.swift         # UI event handling & view state updates
 │   ├── Model/
-│   │   └── DownloadManager.swift        # Download request & transfer logic
+│   │   └── DownloadManager.swift        # HTTP request & file download logic
 │   ├── View/
 │   │   └── Base.lproj/
-│   │       ├── Main.storyboard          # Main UI layout
-│   │       └── LaunchScreen.storyboard  # Launch screen layout
-│   ├── Assets.xcassets/                 # App icon, accent color & image assets
-│   └── Info.plist                       # Bundle & App Transport Security config
+│   │       ├── Main.storyboard          # Primary interface layout
+│   │       └── LaunchScreen.storyboard  # Launch screen storyboard
+│   ├── Assets.xcassets/                 # App icon, colors & image assets
+│   └── Info.plist                       # Bundle metadata & ATS configuration
 ├── try to downloadTests/
-│   └── try_to_downloadTests.swift       # Unit test suite
+│   └── try_to_downloadTests.swift       # Unit tests for download logic
 └── try to downloadUITests/
-    ├── try_to_downloadUITests.swift     # UI interaction tests
+    ├── try_to_downloadUITests.swift     # End-to-end UI flow tests
     └── try_to_downloadUITestsLaunchTests.swift
 ```
 
+---
+
 ## Tech Stack
 
-- **Language:** Swift
-- **UI & App Framework:** UIKit, Storyboards, `SceneDelegate` / `AppDelegate`
-- **Tooling & Testing:** Xcode, XCTest (`try_to_downloadTests`, `try_to_downloadUITests`)
+| Layer | Technology |
+| :--- | :--- |
+| **Language** | Swift |
+| **UI & App Lifecycle** | UIKit, Storyboards, `AppDelegate`, `SceneDelegate` |
+| **Networking** | `Foundation` (`URLSession` / `URLRequest`), App Transport Security (`Info.plist`) |
+| **Testing & IDE** | Xcode, XCTest (`try_to_downloadTests`, `try_to_downloadUITests`) |
+
+---
 
 ## Getting Started
 
 ### Prerequisites
 
-- macOS with **Xcode** installed
-- An iOS Simulator runtime or physical iOS test device
+- **macOS** with **Xcode** (14.0 or later recommended)
+- An **iOS Simulator** runtime or a physical iOS device
 
-### Build & Run
+### Installation & Setup
 
-1. Clone the repository:
+1. **Clone the repository:**
    ```bash
-   git clone https://github.com/rhythm-singla/Custom-Downloader-Unencrypted-URLs.git
+   git clone https://github.com/RhythmSingla/Custom-Downloader-Unencrypted-URLs.git
    cd Custom-Downloader-Unencrypted-URLs
    ```
-2. Open `custom downloader.xcodeproj` in **Xcode**.
-3. Confirm transport/ATS settings in `try to download/Info.plist` for any target test URLs.
-4. Select a simulator or connected device and press **Cmd + R** to build and run.
+2. **Open the workspace/project in Xcode:**
+   ```bash
+   open "custom downloader.xcodeproj"
+   ```
+3. **Verify ATS settings:** Review `try to download/Info.plist` to confirm that `NSAppTransportSecurity` permits your target local or staging `http://` host.
+4. **Build and run:** Select a target simulator or connected iOS device and press **Cmd + R**.
 
 ### Running Tests
 
-- Run unit and UI tests in Xcode with **Cmd + U**, or inspect results in the **Test Navigator**.
+Run both unit and UI test suites directly in Xcode using **Cmd + U**, or via the command line:
 
-## Future Roadmap & Improvements
+```bash
+xcodebuild test \
+  -project "custom downloader.xcodeproj" \
+  -scheme "try to download" \
+  -destination "platform=iOS Simulator,name=iPhone 16"
+```
 
-- Add download progress reporting, cancellation/retry handling, and file-save/storage feedback in `DownloadManager.swift` and `ViewController.swift`
-- Expand `try_to_downloadTests` with mock network responses and error-path assertions
-- Add a standard `.gitignore` to keep local Xcode user state (`xcuserdata/`) out of version control
+---
+
+## Roadmap
+
+- [ ] **Transfer Controls:** Add real-time progress reporting (`URLSessionDownloadDelegate`), pause/resume, cancellation, and retry handling in `DownloadManager.swift`.
+- [ ] **Local File Management:** Surface downloaded file destinations, status alerts, and share/preview actions (`UIDocumentInteractionController`) in `ViewController.swift`.
+- [ ] **Mocked Network Tests:** Add `URLProtocol` stubs in `try_to_downloadTests` to test HTTP status codes, timeouts, and malformed URLs deterministically offline.
+- [ ] **Repository Hygiene:** Add a Swift/Xcode `.gitignore` to exclude user-specific `xcuserdata/` workspace state.
+
+---
 
 ## Author
 
-**Rhythm Singla** — Software Development Engineer  
-- GitHub: [github.com/RhythmSingla](https://github.com/RhythmSingla)
-- LinkedIn: [linkedin.com/in/rhythmsingla](https://www.linkedin.com/in/rhythmsingla)
+**Rhythm Singla** — iOS & Backend Software Engineer  
+- **GitHub:** [github.com/RhythmSingla](https://github.com/RhythmSingla)  
+- **LinkedIn:** [linkedin.com/in/rhythmsingla](https://www.linkedin.com/in/rhythmsingla)
